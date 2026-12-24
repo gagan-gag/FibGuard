@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FibGuard | Runtime safety console</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">FG</span><div><strong>FibGuard</strong><small>AI Evaluation &amp; Runtime Guardrails</small></div></div><span class="pill" id="health">Connecting…</span></header>
+<main>
+<section class="connect"><div><h1>Runtime safety console</h1><p>Evaluate and withhold unsafe AI output before release.</p></div><div class="keybox"><label for="key">Local API key</label><div class="keyrow"><input id="key" type="password" autocomplete="off" placeholder="Paste key from terminal"><button id="connect">Connect</button></div><small id="connection" aria-live="polite">Not connected</small></div></section>
+<div class="stats" aria-label="Audit summary">
+<div class="metric"><span>Total requests</span><strong id="total">—</strong></div>
+<div class="metric"><span>Released</span><strong id="allow" class="green">—</strong></div>
+<div class="metric"><span>Withheld</span><strong id="blocked" class="amber">—</strong></div>
+<div class="metric"><span>Avg. latency</span><strong id="latency">—</strong></div></div>
+<div class="workbench">
+<section class="panel"><h2>Test a request</h2><div class="tabs"><button id="generateMode" class="active" aria-pressed="true">Generate with Ollama</button><button id="evaluateMode" aria-pressed="false">External agent</button></div>
+<form id="runForm"><label for="prompt">Prompt</label><textarea id="prompt" rows="5" maxlength="10000" required placeholder="What is the capital of Australia?"></textarea>
+<div id="responseGroup" hidden><label for="external">Agent response</label><textarea id="external" rows="4" maxlength="10000" placeholder="Paste the response to evaluate"></textarea></div>
+<div class="formfooter"><button type="button" id="example" class="secondary">Load example</button><button id="run" type="submit" disabled>Run guardrails</button></div>
+</form></section>
+<section class="panel"><h2>Release decision</h2><div id="decision" class="decision">Waiting for a request</div><p id="reason" class="reason" aria-live="polite">Run a test to see the policy outcome.</p><pre id="answer">No response yet.</pre><div class="muted" id="requestMeta"></div></section></div>
+<section class="panel"><div class="heading"><div><h2>Benchmark results</h2><p>Latest saved reports. Synthetic suites are smoke tests, not proof of generalization.</p></div><button id="refresh" class="secondary">Refresh</button></div><div id="benchmarks" class="benchmarks"><p class="muted">Connect to read benchmark reports.</p></div></section>
+<section class="panel"><div class="heading"><div><h2>Recent requests</h2><p>Metadata only — raw prompts and answers are not retained by this audit.</p></div></div><div class="scroll"><table><thead><tr><th>Time</th><th>Mode</th><th>Decision</th><th>Reason</th><th>Latency</th></tr></thead><tbody id="events"><tr><td colspan="5">No audit entries loaded.</td></tr></tbody></table></div></section>
+<footer>Local development release · Guardrail decisions are model- and rule-assisted estimates, not guarantees.</footer>
+</main><script src="/assets/dashboard.js" defer></script></body></html>
